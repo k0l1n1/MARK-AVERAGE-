@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> AVERAGE MARK CALCULATOR</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #333;
+            color: #333;
+        }
+
+        .calculator-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        label {
+            font-weight: 600;
+            color: #555;
+            margin-right: 15px;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+            width: 140px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        input[type="button"] {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #444444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        input[type="button"]:hover {
+            background-color: #808080;
+        }
+
+        input[type="button"]:active {
+            transform: scale(0.98);
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #10b981;
+            min-height: 24px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator-container">
+        <h1>AVERAGE MARK CALCULATOR</h1>
+        <form>
+            <div class="input-group">
+                <label for="mark1">Mark 1</label>
+                <input type="number" id="mark1" name="mark1" placeholder="0">
+            </div>
+            <div class="input-group">
+                <label for="mark2">Mark 2</label>
+                <input type="number" id="mark2" name="mark2" placeholder="0">
+            </div>
+            <div class="input-group">
+                <label for="mark3">Mark 3</label>
+                <input type="number" id="mark3" name="mark3" placeholder="0">
+            </div>
+            <input type="button" value="Calculate Average" onclick="calculate()">
+        </form>
+        <p id="result"></p>
+    </div>
+    <script>
+        function calculate() {
+            if (mark1 > 100 || mark2 > 100 || mark3 > 100) {
+                alert("Please enter a valid mark");
+                return;
+            }
+            else if (mark1 < 0 || mark2 < 0 || mark3 < 0) {
+                alert("Please enter a valid mark");
+                return;
+            }
+            else {
+                var mark1 = document.getElementById("mark1").value;
+                var mark2 = document.getElementById("mark2").value;
+                var mark3 = document.getElementById("mark3").value;
+                var result = (parseInt(mark1) + parseInt(mark2) + parseInt(mark3)) / 3;
+                document.getElementById("result").innerHTML = "Average Mark: " + result;
+            }
+        }
+    </script>
+</body>
+
+</html>
